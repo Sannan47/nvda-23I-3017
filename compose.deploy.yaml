@@ -1,0 +1,8 @@
+# Cloud/VM deployment overlay: run the CI-published image from GHCR instead of building on the host.
+# Usage: docker compose -f compose.yaml -f compose.deploy.yaml pull app && \
+#        docker compose -f compose.yaml -f compose.deploy.yaml up -d --no-build app
+#        (other services as usual: docker compose -f compose.yaml -f compose.deploy.yaml up -d)
+services:
+  app:
+    image: ghcr.io/sannan47/nvda-23i-3017:latest
+    pull_policy: always
