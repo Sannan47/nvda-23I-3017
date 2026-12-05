@@ -125,3 +125,17 @@ Prometheus (`monitoring/prometheus.yml`) scrapes `app:8000/metrics` every 5 s. R
 - Retraining needs at least 250 labeled rows and 20 new labels since the incumbent's cutoff; otherwise it is recorded as blocked and retried automatically.
 - The development dataset ends 2018-02-07; replay data availability and shifts are controlled by the instructor.
 - The graded deployment is Docker Compose. The replay agent is a singleton (one decision per event), so it must not be scaled horizontally in replay mode.
+
+## Cloud deployment (Azure, kept running for at least one week)
+
+The same Compose stack runs on an Azure for Students VM (`nvda-vm`, Standard_B2s_v2, Ubuntu 24.04, Central India), using the CI-published image via `compose.deploy.yaml` (`ghcr.io/sannan47/nvda-23i-3017:latest`). All containers use `restart: unless-stopped` and Docker is enabled at boot, so the stack survives VM restarts. Data and model state live in named volumes on the VM.
+
+| Service | URL |
+|---|---|
+| App (health / ready / status / latest / metrics) | http://20.235.109.170:8000/health, `/ready`, `/agent/status`, `/prediction/latest`, `/metrics` |
+| Grafana (anonymous viewer) | http://20.235.109.170:3000 |
+| MLflow | http://20.235.109.170:5000 |
+| Prometheus | http://20.235.109.170:9090 |
+| Alertmanager | http://20.235.109.170:9093 |
+
+Deploy/update on the VM: `git pull && docker compose -f compose.yaml -f compose.deploy.yaml pull app && docker compose -f compose.yaml -f compose.deploy.yaml up -d --no-build`. The private `.env` (Slack webhook; replay credentials when issued) is copied over SSH and never committed. Switching to replay is configuration only: set `DATA_MODE=replay`, `MARKET_API_URL`, `MARKET_API_TOKEN`, `SESSION_ID` in the VM's `.env` and re-run `up -d`.
