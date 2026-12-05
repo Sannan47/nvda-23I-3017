@@ -103,7 +103,7 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 **Leave running:** nothing
 **Verification log:** —
 
-### T2: Features, model, registry, training + MLflow · Status: 🔄 · Rubric: M1, L1, T · Depends on: T0 (uses `nvda.data.load_bars_csv` from T1 for the CLI only; tests must use synthetic DataFrames)
+### T2: Features, model, registry, training + MLflow · Status: ✅ · Rubric: M1, L1, T · Depends on: T0 (uses `nvda.data.load_bars_csv` from T1 for the CLI only; tests must use synthetic DataFrames)
 **Owns:** `src/nvda/features.py`, `src/nvda/model.py`, `src/nvda/registry.py`, `src/nvda/train.py`, `tests/test_features.py`, `tests/test_model.py`, `tests/test_registry.py`
 **Context:** Spec section 4 ("Prediction task"), the rubric line on replay skill: "baseline probability is the historical UP fraction over up to 60 valid canonical visible labeled transitions, clipped to [0.05,0.95] ... Score 2 × clamp(1 − model mean Brier / baseline mean Brier, 0, 1)". Daily direction is close to a coin flip, so **Brier vs that baseline is the metric that matters**: favour well-calibrated, strongly regularised probabilities over accuracy. Policy constants: `src/nvda/policy.py`. MLflow 3.18 on host: use `mlflow.sklearn.log_model(model, name="model", serialization_format="cloudpickle")`; tracking URI from env `MLFLOW_TRACKING_URI` else `file:./mlruns`. Experiment name `nvda-direction`.
 **Steps:**
@@ -189,3 +189,4 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 ## Plan changes
 - 10:40 Initial plan committed (Wave 0). CSV is multi-ticker → filter NVDA in `load_bars_csv`. No LLM in the agent (rule-based policy with real tool calls), per spec allowance. Never abstain for drift alone (abstention = Brier 1); baseline-probability fallback when no model is loadable.
 - 11:05 T6 accepted with a documented trade-off: 20-row current window gives 9.1% false-alarm rate on unshifted NVDA history; detection 96% (volume x3), 79% (volatility x2.5), 64% (+1%/day) on the first window. Persisting shifts are re-checked every event, so detection rises over subsequent events. Chosen over looser thresholds (14% false alarms, still <90% detection). Recorded in evidence/drift_calibration.json; rationale goes to DECISIONS.md.
+- 11:15 T2 accepted: default = logistic C=0.05 with 50% shrinkage toward the 60-label baseline (walk-forward Brier 0.2455 vs rolling baseline 0.2514, 300 OOS rows; HistGB worse). Deviation: MLflow 3.18 refuses the plain file store, so the default tracking URI is sqlite:///mlflow.db when MLFLOW_TRACKING_URI is unset (compose uses the mlflow server).

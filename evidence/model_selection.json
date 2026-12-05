@@ -1,0 +1,126 @@
+{
+  "protocol": "expanding-window walk-forward, 5 folds x 60 rows, strictly chronological; baseline = rolling UP-rate of last 60 labels clipped [0.05,0.95]",
+  "default_params": {
+    "family": "logistic",
+    "C": 0.05,
+    "shrink": 0.5
+  },
+  "best_by_brier": "logistic_C0.05_shrink0.5",
+  "candidates": {
+    "baseline": {
+      "params": {
+        "family": "baseline"
+      },
+      "brier": 0.24705555555555558,
+      "baseline_brier": 0.251424074074074,
+      "brier_skill": 0.017375100354277917,
+      "accuracy": 0.5666666666666667,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.49457013574660635,
+      "log_loss": 0.687276706340101,
+      "n_test": 300,
+      "coverage": 1.0,
+      "n_folds": 5
+    },
+    "logistic_C0.05_shrink1.0": {
+      "params": {
+        "family": "logistic",
+        "C": 0.05,
+        "shrink": 1.0
+      },
+      "brier": 0.24619286502892876,
+      "baseline_brier": 0.251424074074074,
+      "brier_skill": 0.020806317232788363,
+      "accuracy": 0.5633333333333334,
+      "balanced_accuracy": 0.5097285067873303,
+      "roc_auc": 0.5298190045248868,
+      "log_loss": 0.6858403289395757,
+      "n_test": 300,
+      "coverage": 1.0,
+      "n_folds": 5
+    },
+    "logistic_C0.05_shrink0.5": {
+      "params": {
+        "family": "logistic",
+        "C": 0.05,
+        "shrink": 0.5
+      },
+      "brier": 0.24548210466009257,
+      "baseline_brier": 0.251424074074074,
+      "brier_skill": 0.02363325562941454,
+      "accuracy": 0.5633333333333334,
+      "balanced_accuracy": 0.4979638009049774,
+      "roc_auc": 0.5112669683257919,
+      "log_loss": 0.6840423994430221,
+      "n_test": 300,
+      "coverage": 1.0,
+      "n_folds": 5
+    },
+    "logistic_C0.1_shrink0.5": {
+      "params": {
+        "family": "logistic",
+        "C": 0.1,
+        "shrink": 0.5
+      },
+      "brier": 0.24551275672935294,
+      "baseline_brier": 0.251424074074074,
+      "brier_skill": 0.02351134180961334,
+      "accuracy": 0.5666666666666667,
+      "balanced_accuracy": 0.5018099547511312,
+      "roc_auc": 0.5138461538461538,
+      "log_loss": 0.6841200137657543,
+      "n_test": 300,
+      "coverage": 1.0,
+      "n_folds": 5
+    },
+    "logistic_C0.05_shrink0.3": {
+      "params": {
+        "family": "logistic",
+        "C": 0.05,
+        "shrink": 0.3
+      },
+      "brier": 0.24583737966656183,
+      "baseline_brier": 0.251424074074074,
+      "brier_skill": 0.022220204759971662,
+      "accuracy": 0.5666666666666667,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5001357466063348,
+      "log_loss": 0.6847657043618772,
+      "n_test": 300,
+      "coverage": 1.0,
+      "n_folds": 5
+    },
+    "hgb_shrink0.3": {
+      "params": {
+        "family": "hgb",
+        "shrink": 0.3
+      },
+      "brier": 0.2468926704428105,
+      "baseline_brier": 0.251424074074074,
+      "brier_skill": 0.018022950459105624,
+      "accuracy": 0.5666666666666667,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.4865384615384616,
+      "log_loss": 0.6869461259604858,
+      "n_test": 300,
+      "coverage": 1.0,
+      "n_folds": 5
+    },
+    "hgb_shrink0.5": {
+      "params": {
+        "family": "hgb",
+        "shrink": 0.5
+      },
+      "brier": 0.24710821249286796,
+      "baseline_brier": 0.251424074074074,
+      "brier_skill": 0.017165665607401293,
+      "accuracy": 0.57,
+      "balanced_accuracy": 0.5038461538461538,
+      "roc_auc": 0.48613122171945705,
+      "log_loss": 0.6873851276965844,
+      "n_test": 300,
+      "coverage": 1.0,
+      "n_folds": 5
+    }
+  }
+}
