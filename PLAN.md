@@ -1,6 +1,6 @@
 # PLAN: NVDA Market Intelligence (roll 23I-3017)
 
-**Deadline:** 14:15 · **Started:** 10:19 · **Last update:** 10:40 · **Rubric verified:** 0/100
+**Deadline:** 14:00 (corrected by user at 11:20) · **Started:** 10:19 · **Last update:** 11:20 · **Rubric verified:** 0/100
 **Repo:** github.com/Sannan47/nvda-23I-3017 (public) · **Project root:** `C:\Study\MLOPS\exam` · **Image:** ghcr.io/sannan47/nvda-23i-3017
 
 This file is the initial plan and its evolution (statuses and the "Plan changes" log at the bottom). Decisions and rationale: DECISIONS.md.
@@ -44,7 +44,7 @@ Replay mode: the listener starts automatically and polls `GET /v1/session` at `p
 - **Wave 1 (parallel):** T1 data+DVC · T2 model/registry/train+MLflow · T3 mock instructor API + client · T4 infra (metrics, Docker, Compose, monitoring, CI)
 - **Wave 2 (parallel):** T5 agent+store+API service · T6 drift · T7 MLflow/DVC lineage runs + manifest
 - **Wave 3:** T8 end-to-end replay demo vs mock (compose, scenarios, Slack alert) · T10 docs (README, DECISIONS, submission.json) · T9 K8s bonus
-- **Final (Opus):** fresh-build test, CI green, GHCR image, final SHA (by 13:45 latest)
+- **Final (Opus):** fresh-build test, CI green, GHCR image, final SHA (by 13:30 latest; code freeze 13:15)
 
 Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · ❌ cut (reason)
 
@@ -190,3 +190,4 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 - 10:40 Initial plan committed (Wave 0). CSV is multi-ticker → filter NVDA in `load_bars_csv`. No LLM in the agent (rule-based policy with real tool calls), per spec allowance. Never abstain for drift alone (abstention = Brier 1); baseline-probability fallback when no model is loadable.
 - 11:05 T6 accepted with a documented trade-off: 20-row current window gives 9.1% false-alarm rate on unshifted NVDA history; detection 96% (volume x3), 79% (volatility x2.5), 64% (+1%/day) on the first window. Persisting shifts are re-checked every event, so detection rises over subsequent events. Chosen over looser thresholds (14% false alarms, still <90% detection). Recorded in evidence/drift_calibration.json; rationale goes to DECISIONS.md.
 - 11:15 T2 accepted: default = logistic C=0.05 with 50% shrinkage toward the 60-label baseline (walk-forward Brier 0.2455 vs rolling baseline 0.2514, 300 OOS rows; HistGB worse). Deviation: MLflow 3.18 refuses the plain file store, so the default tracking URI is sqlite:///mlflow.db when MLFLOW_TRACKING_URI is unset (compose uses the mlflow server).
+- 11:20 Deadline corrected to 14:00 → code freeze 13:15, final SHA by 13:30. T9 (K8s bonus) only if Wave 3 mandatory items are verified by 12:45.
