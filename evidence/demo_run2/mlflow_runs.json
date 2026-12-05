@@ -1,0 +1,412 @@
+{
+  "runs": [
+    {
+      "info": {
+        "run_uuid": "afd6b1a8e4214862b8a32bb49191812b",
+        "experiment_id": "1",
+        "run_name": "train-drift",
+        "user_id": "appuser",
+        "status": "FINISHED",
+        "start_time": 1796453630796,
+        "end_time": 1796453637611,
+        "artifact_uri": "mlflow-artifacts:/1/afd6b1a8e4214862b8a32bb49191812b/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "afd6b1a8e4214862b8a32bb49191812b"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "wf_brier",
+            "value": 0.24677630860250274,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_baseline_brier",
+            "value": 0.25290833333333335,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_brier_skill",
+            "value": 0.02424603669642067,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_accuracy",
+            "value": 0.5666666666666667,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_balanced_accuracy",
+            "value": 0.5120435820089144,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_roc_auc",
+            "value": 0.5172662194408176,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_log_loss",
+            "value": 0.6869165862317931,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_n_test",
+            "value": 300.0,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_coverage",
+            "value": 1.0,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "wf_n_folds",
+            "value": 5.0,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "holdout_brier",
+            "value": 0.24951566976203673,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "holdout_baseline_brier",
+            "value": 0.25509722222222225,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "holdout_prob_std",
+            "value": 0.023345310705468626,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "holdout_calibration_gap",
+            "value": 0.053471726415688314,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "holdout_n",
+            "value": 60.0,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "incumbent_holdout_brier",
+            "value": 0.24925163717579604,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "incumbent_holdout_baseline_brier",
+            "value": 0.25509722222222225,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "incumbent_holdout_prob_std",
+            "value": 0.023200735984978245,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "incumbent_holdout_calibration_gap",
+            "value": 0.05103842413950532,
+            "timestamp": 1796453630929,
+            "step": 0
+          },
+          {
+            "key": "incumbent_holdout_n",
+            "value": 60.0,
+            "timestamp": 1796453630929,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "logistic"
+          },
+          {
+            "key": "C",
+            "value": "0.05"
+          },
+          {
+            "key": "shrink",
+            "value": "0.5"
+          },
+          {
+            "key": "n_train_rows",
+            "value": "1140"
+          },
+          {
+            "key": "model_version",
+            "value": "nvda-v2"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "appuser"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/usr/local/lib/python3.12/site-packages/uvicorn/__main__.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "train-drift"
+          },
+          {
+            "key": "data_version",
+            "value": "replay-2017-09-18"
+          },
+          {
+            "key": "data_sha256",
+            "value": "5562f40c8ddb23659ce67b0fff96505231c8e71f058ea66c0ce08190dcad48b2"
+          },
+          {
+            "key": "trained_through",
+            "value": "2017-09-18"
+          },
+          {
+            "key": "trigger",
+            "value": "{\"as_of\": \"2017-09-18\", \"drift_reasons\": [\"data drift: mean_return_tstat=2.9965 > 2.5\", \"insufficient matured predictions for performance drift (need >= 15)\"], \"event_id\": \"evt-0011\", \"kind\": \"drift\", \"reason\": \"new actionable drift alert\", \"request_evidence_id\": \"evt-0011-retrain_requested-01\", \"trigger_evidence_id\": \"evt-0011-drift_check-01\"}"
+          },
+          {
+            "key": "gate_passed",
+            "value": "true"
+          },
+          {
+            "key": "outcome",
+            "value": "promoted"
+          },
+          {
+            "key": "model_version",
+            "value": "nvda-v2"
+          },
+          {
+            "key": "model_sha256",
+            "value": "1bf70e828f39a7445080aa2425c259c270c420c0b8aedc452fdc2b05b5fa1c49"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {
+        "model_outputs": [
+          {
+            "model_id": "m-75013ca4502148d5932e394eae5a4a80",
+            "step": 0
+          }
+        ]
+      }
+    },
+    {
+      "info": {
+        "run_uuid": "58c5711f76a645778c70e2b8bd300c40",
+        "experiment_id": "1",
+        "run_name": "train-initial",
+        "user_id": "appuser",
+        "status": "FINISHED",
+        "start_time": 1796453578777,
+        "end_time": 1796453586550,
+        "artifact_uri": "mlflow-artifacts:/1/58c5711f76a645778c70e2b8bd300c40/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "58c5711f76a645778c70e2b8bd300c40"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "wf_brier",
+            "value": 0.2463624837676292,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_baseline_brier",
+            "value": 0.24947962962962966,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_brier_skill",
+            "value": 0.01249459070717751,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_accuracy",
+            "value": 0.5633333333333334,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_balanced_accuracy",
+            "value": 0.4968139820672705,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_roc_auc",
+            "value": 0.4945154977015157,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_log_loss",
+            "value": 0.6860354505069434,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_n_test",
+            "value": 300.0,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_coverage",
+            "value": 1.0,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "wf_n_folds",
+            "value": 5.0,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "holdout_brier",
+            "value": 0.2425518033873336,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "holdout_baseline_brier",
+            "value": 0.25325925925925924,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "holdout_prob_std",
+            "value": 0.02247739852220893,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "holdout_calibration_gap",
+            "value": 0.08655972976006254,
+            "timestamp": 1796453578930,
+            "step": 0
+          },
+          {
+            "key": "holdout_n",
+            "value": 60.0,
+            "timestamp": 1796453578930,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "family",
+            "value": "logistic"
+          },
+          {
+            "key": "C",
+            "value": "0.05"
+          },
+          {
+            "key": "shrink",
+            "value": "0.5"
+          },
+          {
+            "key": "n_train_rows",
+            "value": "1086"
+          },
+          {
+            "key": "model_version",
+            "value": "nvda-v1"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "appuser"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "/usr/local/lib/python3.12/site-packages/uvicorn/__main__.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "train-initial"
+          },
+          {
+            "key": "data_version",
+            "value": "dev-csv@2017-06-30"
+          },
+          {
+            "key": "data_sha256",
+            "value": "f4404ca2b68f25ca9bd912e40929be66902e9775da28a74a7da9012fd93cffab"
+          },
+          {
+            "key": "trained_through",
+            "value": "2017-06-30"
+          },
+          {
+            "key": "trigger",
+            "value": "{\"kind\": \"initial\", \"source\": \"/data/demo/nvda_until_2017-06-30.csv\"}"
+          },
+          {
+            "key": "gate_passed",
+            "value": "true"
+          },
+          {
+            "key": "outcome",
+            "value": "promoted"
+          },
+          {
+            "key": "model_version",
+            "value": "nvda-v1"
+          },
+          {
+            "key": "model_sha256",
+            "value": "dd3336bcb268f82466eeec803ffdad5339a1073c1f85f8d7aab699790d2dce42"
+          }
+        ]
+      },
+      "inputs": {},
+      "outputs": {
+        "model_outputs": [
+          {
+            "model_id": "m-5e9d363e785a4c439ffd76b641796ba5",
+            "step": 0
+          }
+        ]
+      }
+    }
+  ]
+}
