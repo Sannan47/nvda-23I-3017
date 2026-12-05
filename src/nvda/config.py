@@ -34,7 +34,7 @@ class Settings:
     def is_replay(self) -> bool:
         return self.data_mode == "replay"
 
-    def validate(self) -> "Settings":
+    def validate(self) -> Settings:
         if self.data_mode not in {"offline", "replay"}:
             raise ConfigError(f"DATA_MODE must be 'offline' or 'replay', got {self.data_mode!r}")
         if not self.roll_no:
