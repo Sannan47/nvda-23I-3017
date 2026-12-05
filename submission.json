@@ -1,0 +1,13 @@
+{
+  "roll_no": "23I-3017",
+  "repo_url": "https://github.com/Sannan47/nvda-23I-3017",
+  "plan_path": "PLAN.md",
+  "compose_path": "compose.yaml",
+  "test_command": "docker compose exec app make test",
+  "train_command": "docker compose exec app make train",
+  "evidence_path": "evidence/",
+  "prompt_log_path": "prompts.jsonl",
+  "model_manifest_path": "evidence/model_manifest.json",
+  "ci_workflow_path": ".github/workflows/ci.yml",
+  "challenge_path": "challenge.md"
+}
