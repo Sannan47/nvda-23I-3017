@@ -180,7 +180,13 @@ def main(argv=None) -> int:
             "data_version": data_version, "mlflow_run_id": rec["mlflow_run_id"], "metrics": res["metrics"],
             "outcome": res["outcome"], "gate": res["gate"],
         }, indent=2, default=str), encoding="utf-8")
-    return 0 if res["outcome"] == "promoted" else 1
+    if res["outcome"] == "blocked":
+        print("training skipped by policy (not an error): the registry already holds a model and there are "
+              "not enough new labels; the serving model is unchanged")
+    elif res["outcome"] == "rejected":
+        print("candidate rejected by the quality gate (not an error); the serving model is unchanged")
+    # only an unexpected training failure is an error; blocked/rejected are policy outcomes
+    return 1 if res["outcome"] == "failed" else 0
 
 
 if __name__ == "__main__":
