@@ -1,6 +1,6 @@
 # PLAN: NVDA Market Intelligence (roll 23I-3017)
 
-**Deadline:** 14:00 (corrected by user at 10:53) · **Started:** 10:19 · **Last update:** 11:58 · **Rubric verified:** 0/100
+**Deadline:** 14:00 (corrected by user at 10:53) · **Started:** 10:19 · **Last update:** 12:27 · **Rubric verified:** 0/100
 **Repo:** github.com/Sannan47/nvda-23I-3017 (public) · **Project root:** `C:\Study\MLOPS\exam` · **Image:** ghcr.io/sannan47/nvda-23i-3017
 
 This file is the initial plan and its evolution (statuses and the "Plan changes" log at the bottom). Decisions and rationale: DECISIONS.md.
@@ -208,3 +208,4 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 - 12:25 T9 verified: kind cluster namespace nvda, deployment 1/1 Running, HPA cpu 3%/50% at rest; evidence/k8s/06 shows load → 501%/50% and REPLICAS 1→3 (SuccessfulRescale), manual scale to 3 in 05; metrics-server installed (kubelet-insecure-tls for kind). Replay agent stays a singleton (documented in k8s/README-k8s.md).
 - 12:25 Azure: VM nvda-vm (Standard_B2s_v2, Ubuntu 24.04, Central India — subscription policy allows eastasia/centralindia/koreacentral/uaenorth/malaysiawest only), public IP 20.235.109.170, ports 8000/3000/9090/9093/5000 open; repo cloned, .env copied over SSH (not committed), docker compose up --build. Instructor collaborator invite sent to abdullahbinzahid-cloud (write; personal repos cannot grant read).
 - 12:26 Azure deployment live: compose on nvda-vm via compose.deploy.yaml (GHCR image; building on the VM failed on PyPI timeouts). Verified from the internet: :8000 /health /ready /agent/status, Grafana :3000, MLflow :5000, Prometheus :9090, Alertmanager :9093 all OK.
+- 12:27 No individualized exercise issued (instructor); challenge.md documents a self-directed diagnosis (missed-events bug). Instructors invited: GitHub hammadmajeed + abdullahbinzahid-cloud (write), Slack workspace SannanPersonal (both emails). Final checks: 17 prompts.jsonl entries incl. reflection; secret scan of tracked files clean (no webhook/token); all commits authored by Sannan only; CI green on every main push since T4. FINAL.
