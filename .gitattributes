@@ -1,0 +1,9 @@
+# Keep DVC cache objects and data byte-exact (md5-addressed); scripts/configs with LF for Linux containers
+dvc-storage/** binary
+data/*.csv binary
+*.sh text eol=lf
+Makefile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
+*.Dockerfile text eol=lf
