@@ -1,0 +1,6 @@
+# Add patterns of files dvc should ignore, which could improve
+# the performance. Learn more at
+# https://dvc.org/doc/user-guide/dvcignore
+
+# archived snapshot-1 pointer (evidence only, not a live tracked output)
+evidence/dvc/

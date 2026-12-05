@@ -1,0 +1,28 @@
+{
+  "dataset": "data/nvda.csv",
+  "remote": "dvc-storage (local DVC remote 'localstore')",
+  "versions": [
+    {
+      "version": "v1-initial",
+      "description": "initial training snapshot (NVDA through 2016-12-30)",
+      "dvc_file": "evidence/dvc/nvda.csv.v1.dvc",
+      "rows": 982,
+      "first_date": "2013-02-08",
+      "last_date": "2016-12-30",
+      "md5": "fff034de8dd6e988811681b7c199d596",
+      "sha256": "e457b2cdfe5b710a82a1e80bf5f2ffc6a020f4c5e87192d7f2242387db884cd8",
+      "canonical_sha256": "c6179c0af1710230a3cb47b51306883f75afce509cb0054730d24f02cd22854b"
+    },
+    {
+      "version": "v2-full",
+      "description": "changed snapshot (full range through 2018-02-07)",
+      "dvc_file": "data/nvda.csv.dvc",
+      "rows": 1259,
+      "first_date": "2013-02-08",
+      "last_date": "2018-02-07",
+      "md5": "42b763422347afac23e5491c4f9b03a7",
+      "sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+      "canonical_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8"
+    }
+  ]
+}
