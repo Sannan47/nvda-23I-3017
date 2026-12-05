@@ -1,0 +1,18 @@
+# private / local-only
+_assignment/
+START_HERE.md
+.env
+*.secret
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+# runtime state (persistent volumes in compose; exported copies live under evidence/)
+mlruns/
+mlartifacts/
+mlflow.db
+/models/
+/state/
