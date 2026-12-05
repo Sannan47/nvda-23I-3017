@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nvda-config
+  namespace: nvda
+data:
+  DATA_MODE: "offline"
+  ROLL_NO: "23I-3017"
+  DATASET_PATH: "/data/nvda.csv"
+  EVIDENCE_PATH: "/evidence"
+  MODEL_DIR: "/models"
+  POLL_SECONDS: "5"
+  BARS_LIMIT: "750"
+  MLFLOW_TRACKING_URI: ""
+  HTTP_TIMEOUT_SECONDS: "10"
+  LOG_LEVEL: "INFO"

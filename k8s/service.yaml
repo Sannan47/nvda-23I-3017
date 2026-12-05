@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nvda-app
+  namespace: nvda
+spec:
+  type: ClusterIP
+  selector: {app: nvda-app}
+  ports:
+    - {name: http, port: 8000, targetPort: 8000}

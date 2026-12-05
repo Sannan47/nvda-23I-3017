@@ -1,0 +1,30 @@
+# /health
+{"status":"ok","roll_no":"23I-3017"}
+# /ready
+{"ready":true,"model_version":"nvda-v1"} HTTP 200
+# /metrics (head)
+# HELP nvda_predictions_total Accepted prediction records by status
+# TYPE nvda_predictions_total counter
+nvda_predictions_total{status="PREDICTED"} 0.0
+nvda_predictions_total{status="ABSTAINED"} 0.0
+# HELP nvda_predictions_created Accepted prediction records by status
+# TYPE nvda_predictions_created gauge
+nvda_predictions_created{status="PREDICTED"} 1.7964540178575635e+09
+nvda_predictions_created{status="ABSTAINED"} 1.7964540178575742e+09
+# HELP nvda_data_validation_failures_total Snapshots/bars that failed data validation
+# TYPE nvda_data_validation_failures_total counter
+nvda_data_validation_failures_total 0.0
+# HELP nvda_data_validation_failures_created Snapshots/bars that failed data validation
+# TYPE nvda_data_validation_failures_created gauge
+nvda_data_validation_failures_created 1.796454017857397e+09
+# HELP nvda_drift_detected 1 if actionable drift/bias is currently detected
+# TYPE nvda_drift_detected gauge
+nvda_drift_detected 0.0
+# HELP nvda_model_retrains_total Retraining attempts by outcome
+# TYPE nvda_model_retrains_total counter
+nvda_model_retrains_total{outcome="promoted"} 1.0
+nvda_model_retrains_total{outcome="rejected"} 0.0
+nvda_model_retrains_total{outcome="failed"} 0.0
+# HELP nvda_model_retrains_created Retraining attempts by outcome
+# TYPE nvda_model_retrains_created gauge
+nvda_model_retrains_created{outcome="promoted"} 1.7964540178576e+09

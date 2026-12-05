@@ -1,0 +1,5 @@
+namespace/nvda created
+configmap/nvda-config created
+service/nvda-app created
+deployment.apps/nvda-app created
+horizontalpodautoscaler.autoscaling/nvda-app created

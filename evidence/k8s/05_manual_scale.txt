@@ -1,0 +1,9 @@
+== manual scale to 3 ==
+deployment.apps/nvda-app scaled
+Waiting for deployment "nvda-app" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "nvda-app" rollout to finish: 2 of 3 updated replicas are available...
+deployment "nvda-app" successfully rolled out
+NAME                        READY   STATUS    RESTARTS   AGE   IP            NODE                  NOMINATED NODE   READINESS GATES
+nvda-app-59745b597f-4hjb7   1/1     Running   0          42s   10.244.0.11   mlops-control-plane   <none>           <none>
+nvda-app-59745b597f-qgpng   1/1     Running   0          10m   10.244.0.7    mlops-control-plane   <none>           <none>
+nvda-app-59745b597f-rg9md   1/1     Running   0          42s   10.244.0.12   mlops-control-plane   <none>           <none>

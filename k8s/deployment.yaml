@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nvda-app
+  namespace: nvda
+  labels: {app: nvda-app}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: nvda-app}
+  template:
+    metadata:
+      labels: {app: nvda-app}
+    spec:
+      containers:
+        - name: app
+          image: nvda-app:k8s
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef: {name: nvda-config}
+            - secretRef: {name: nvda-secrets, optional: true}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 768Mi}
+          readinessProbe:
+            httpGet: {path: /ready, port: 8000}
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            failureThreshold: 12
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          volumeMounts:
+            - {name: evidence, mountPath: /evidence}
+            - {name: models, mountPath: /models}
+      volumes:
+        - {name: evidence, emptyDir: {}}
+        - {name: models, emptyDir: {}}

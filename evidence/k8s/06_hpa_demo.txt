@@ -1,0 +1,100 @@
+== HPA load test ==
+pod/loadgen created
+--- t=15s 12:12:43
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 3%/50%   1         3         1          12m
+--- t=30s 12:12:58
+NAME       REFERENCE             TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 3%/50%   1         3         1          12m
+--- t=45s 12:13:13
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 341%/50%   1         3         1          13m
+--- t=60s 12:13:29
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 501%/50%   1         3         3          13m
+--- t=75s 12:13:44
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 501%/50%   1         3         3          13m
+--- t=90s 12:13:59
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 499%/50%   1         3         3          13m
+--- t=105s 12:14:15
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 501%/50%   1         3         3          14m
+--- t=120s 12:14:30
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 447%/50%   1         3         3          14m
+--- t=135s 12:14:46
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 447%/50%   1         3         3          14m
+--- t=150s 12:15:01
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 431%/50%   1         3         3          14m
+--- t=165s 12:15:17
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 443%/50%   1         3         3          15m
+--- t=180s 12:15:32
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 438%/50%   1         3         3          15m
+--- t=195s 12:15:48
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 450%/50%   1         3         3          15m
+--- t=210s 12:16:03
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 430%/50%   1         3         3          15m
+--- t=225s 12:16:19
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 439%/50%   1         3         3          16m
+--- t=240s 12:16:34
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 441%/50%   1         3         3          16m
+--- t=255s 12:16:50
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 450%/50%   1         3         3          16m
+--- t=270s 12:17:05
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 439%/50%   1         3         3          16m
+--- t=285s 12:17:21
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 453%/50%   1         3         3          17m
+--- t=300s 12:17:36
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 444%/50%   1         3         3          17m
+--- t=315s 12:17:52
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 437%/50%   1         3         3          17m
+--- t=330s 12:18:07
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 451%/50%   1         3         3          17m
+--- t=345s 12:18:22
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 441%/50%   1         3         3          18m
+--- t=360s 12:18:38
+NAME       REFERENCE             TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+nvda-app   Deployment/nvda-app   cpu: 446%/50%   1         3         3          18m
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE                  NOMINATED NODE   READINESS GATES
+loadgen                     1/1     Running   0          6m11s   10.244.0.13   mlops-control-plane   <none>           <none>
+nvda-app-59745b597f-lhpjk   1/1     Running   0          5m54s   10.244.0.14   mlops-control-plane   <none>           <none>
+nvda-app-59745b597f-qgpng   1/1     Running   0          18m     10.244.0.7    mlops-control-plane   <none>           <none>
+nvda-app-59745b597f-wkxpf   1/1     Running   0          5m54s   10.244.0.15   mlops-control-plane   <none>           <none>
+      - Type: Percent  Value: 100  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 100  Period: 15 seconds
+Deployment pods:       3 current / 3 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas   the desired replica count is more than the maximum replica count
+  ScaledToZero    False   NotScaledToZero   the HPA controller did not scale the workload to zero
+Events:
+  Type     Reason                        Age                 From                       Message
+  ----     ------                        ----                ----                       -------
+  Warning  FailedComputeMetricsReplicas  15m (x12 over 18m)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedGetResourceMetric       15m (x13 over 18m)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Normal   SuccessfulRescale             5m54s               horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+pod "loadgen" deleted from nvda namespace
