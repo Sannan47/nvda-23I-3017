@@ -1,0 +1,39 @@
+groups:
+  - name: nvda
+    rules:
+      - alert: NvdaDataValidationFailures
+        expr: increase(nvda_data_validation_failures_total[10m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "NVDA data validation failures detected"
+          description: "{{ $value }} snapshot(s)/bars failed validation in the last 10 minutes."
+      - alert: NvdaDriftDetected
+        expr: nvda_drift_detected == 1
+        labels:
+          severity: warning
+        annotations:
+          summary: "NVDA drift/bias detected"
+          description: "The agent reports actionable data or performance drift; retraining is triggered automatically."
+      - alert: NvdaSubmissionFailures
+        expr: increase(nvda_submission_failures_total[10m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prediction submissions are failing"
+          description: "{{ $value }} failed submission attempts in the last 10 minutes."
+      - alert: NvdaAgentDown
+        expr: up{job="nvda-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "NVDA application is down"
+          description: "Prometheus cannot scrape {{ $labels.instance }} for over 1 minute."
+      - alert: NvdaRetrainRejected
+        expr: increase(nvda_model_retrains_total{outcome="rejected"}[30m]) > 0
+        labels:
+          severity: info
+        annotations:
+          summary: "A retrained candidate was rejected by the quality gate"
+          description: "The incumbent model keeps serving; see agent_events.jsonl for gate details."

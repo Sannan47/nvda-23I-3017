@@ -60,6 +60,10 @@ class ConstantBaseline:
         p = np.full(len(X), self.base_rate_ if base_rate is None else base_rate)
         return np.column_stack([1 - p, p])
 
+    def predict(self, X):
+        """P(UP) per row (lets MLflow log a reloadable python_function flavour)."""
+        return self.predict_proba(X)[:, 1]
+
 
 FEATURES_FALLBACK: list[str] = []
 
@@ -82,6 +86,10 @@ class ShrunkClassifier:
         raw = self.estimator.predict_proba(X)[:, 1]
         p = _clip((1 - self.shrink) * base + self.shrink * raw)
         return np.column_stack([1 - p, p])
+
+    def predict(self, X):
+        """P(UP) per row (lets MLflow log a reloadable python_function flavour)."""
+        return self.predict_proba(X)[:, 1]
 
 
 def _build_estimator(params: dict):

@@ -2,3 +2,6 @@
 pytest==9.2.0
 pytest-cov
 ruff==0.17.6
+# full MLflow (adds the SQLAlchemy tracking store) so tests can use a throwaway sqlite tracking DB;
+# the runtime image only needs mlflow-skinny because it logs to the MLflow server over HTTP
+mlflow==3.18.0

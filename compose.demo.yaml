@@ -1,0 +1,24 @@
+# Development-only replay demo against the local mock instructor API (never used for graded replay).
+# Usage: docker compose -f compose.yaml -f compose.demo.yaml --profile mock up --build -d
+# The app trains on history through 2017-06-30; the mock shows warm-up history through 2017-08-31 and then
+# auto-releases one event every MOCK_EVENT_SECONDS. A malformed bar is injected at event 3 and a
+# return/volume shift from event 6, so the run exercises validation, drift -> retraining -> quality gate.
+services:
+  app:
+    environment:
+      DATA_MODE: replay
+      DATASET_PATH: /data/demo/nvda_until_2017-06-30.csv
+      MARKET_API_URL: http://mock:9000
+      MARKET_API_TOKEN: dev-token
+      SESSION_ID: mock-01
+    depends_on:
+      - mlflow
+      - mock
+  mock:
+    environment:
+      MOCK_START_DATE: "2017-08-31"
+      MOCK_EVENTS: "30"
+      MOCK_EVENT_SECONDS: "8"
+      MOCK_EVENT_WINDOW: "60"
+      MOCK_POLL_SECONDS: "1"
+      MOCK_SCENARIO: '{"malformed":[3],"drift_from_event":6,"return_scale":3.0,"volume_scale":4.0}'
