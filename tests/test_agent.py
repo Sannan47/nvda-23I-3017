@@ -566,3 +566,31 @@ def test_history_never_contains_rows_after_as_of(env):
     sim.open()
     ag.tick()
     assert ag.store.history()["date"].max() == sim.bars[100]["date"]
+
+
+def test_initial_training_does_not_block_polling_in_replay(tmp_path):
+    """Regression (found in the compose demo): events released while the first model trains were MISSED."""
+    import threading
+    sim = Sim()
+    write_csv(tmp_path / "dev.csv", sim, 100)
+    gate = threading.Event()
+    inner = FakeTrainer("promote")
+
+    def slow_trainer(*a, **kw):
+        gate.wait(10)
+        return inner(*a, **kw)
+
+    ag = Agent(settings(tmp_path), Store(tmp_path / "ev"), ModelRegistry(tmp_path / "models"), client=FakeClient(sim),
+               trainer=slow_trainer, drift_fn=FakeDrift(), sleep=lambda s: None, sync_retrain=False)
+    ag.startup()  # returns immediately; training runs in the background
+    assert ag.ready()
+    sim.open()
+    ag.tick()
+    p = event_rec(ag, 1)["payload"]
+    assert event_rec(ag, 1)["status"] == "accepted"
+    assert p["status"] == "PREDICTED" and p["model_version"] == "baseline"
+    gate.set()
+    ag.join_retrain(10)
+    sim.open()
+    ag.tick()
+    assert event_rec(ag, 2)["payload"]["model_version"] == "nvda-v1"

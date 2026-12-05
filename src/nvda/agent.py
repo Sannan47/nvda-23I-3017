@@ -336,8 +336,18 @@ class Agent:
             hist = self.store.history()
             if len(hist):
                 trigger = {"kind": "initial", "source": str(s.dataset_path)}
-                self._run_training_cycle(hist, trigger, None, f"dev-csv@{hist['date'].iloc[-1]}",
-                                         enqueue_ok=True)
+                version = f"dev-csv@{hist['date'].iloc[-1]}"
+                if s.is_replay and not self.sync_retrain:
+                    # Replay: never block polling on training (an OPEN event released meanwhile would be
+                    # MISSED). Train in the background; until a model is promoted, events are served by
+                    # the documented baseline fallback.
+                    self._retrain_running = True
+                    self._retrain_thread = threading.Thread(
+                        target=self._initial_worker, args=(hist, trigger, version),
+                        name="agent-initial-train", daemon=True)
+                    self._retrain_thread.start()
+                else:
+                    self._run_training_cycle(hist, trigger, None, version, enqueue_ok=True)
         self._baseline_record()  # make sure baseline.json exists for the fallback path
         if not s.is_replay:
             self._offline_decision(report)
@@ -802,6 +812,16 @@ class Agent:
             self._retrain_thread = threading.Thread(target=self._retrain_worker, name="agent-retrain",
                                                     args=(df, trigger, event_id, as_of), daemon=True)
             self._retrain_thread.start()
+
+    def _initial_worker(self, df: pd.DataFrame, trigger: dict, data_version: str) -> None:
+        try:
+            self._run_training_cycle(df, trigger, None, data_version, enqueue_ok=True)
+        except Exception as exc:
+            log.exception("initial training crashed")
+            M.MODEL_RETRAINS_TOTAL.labels(outcome="failed").inc()
+            self.log_event("TRAIN", "FAILED", None, {"error": f"{type(exc).__name__}: {exc}"[:500]})
+        finally:
+            self._retrain_running = False
 
     def _retrain_worker(self, df: pd.DataFrame, trigger: dict, event_id: str, as_of: str) -> None:
         try:
