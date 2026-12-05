@@ -63,7 +63,26 @@ def _env(name: str, default: str = "") -> str:
 
 
 def get_settings() -> Settings:
-    """Read settings from the environment at call time (not cached) and validate them."""
+    """Read settings from the environment at call time (not cached) and validate them.
+
+    If the environment does not carry complete replay credentials but a connection was saved through the
+    setup page (`<EVIDENCE_PATH>/state/connection.json`, see nvda.connection), that connection is applied and
+    the service runs in replay mode. Complete replay credentials in the environment always win.
+    """
+    from dataclasses import replace
+
+    from nvda import connection
+
+    s = _env_settings()
+    env_complete = s.data_mode == "replay" and s.market_api_url and s.market_api_token and s.session_id
+    saved = None if env_complete else connection.load(s.evidence_path)
+    if saved:
+        s = replace(s, data_mode="replay", market_api_url=saved["market_api_url"].rstrip("/"),
+                    market_api_token=saved["market_api_token"], session_id=saved["session_id"])
+    return s.validate()
+
+
+def _env_settings() -> Settings:
     return Settings(
         roll_no=_env("ROLL_NO"),
         data_mode=_env("DATA_MODE", "offline").lower(),
@@ -78,4 +97,4 @@ def get_settings() -> Settings:
         mlflow_tracking_uri=_env("MLFLOW_TRACKING_URI", ""),
         http_timeout_seconds=float(_env("HTTP_TIMEOUT_SECONDS", "10") or 10),
         log_level=_env("LOG_LEVEL", "INFO").upper(),
-    ).validate()
+    )

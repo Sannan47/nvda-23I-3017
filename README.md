@@ -126,6 +126,18 @@ Prometheus (`monitoring/prometheus.yml`) scrapes `app:8000/metrics` every 5 s. R
 - The development dataset ends 2018-02-07; replay data availability and shifts are controlled by the instructor.
 - The graded deployment is Docker Compose. The replay agent is a singleton (one decision per event), so it must not be scaled horizontally in replay mode.
 
+## Connection setup page (instructor)
+
+Open the app root, for example **http://20.235.109.170:8000/**. A small form asks for the **server link** (MARKET_API_URL; it may carry `?token=...&session_id=...`), the **token** and the **session ID**. If the session ID is left empty, the server's current session is used.
+
+On **Connect** the app does the following:
+1. It strips any `/v1...` path from the link.
+2. It verifies the link with an authenticated `GET /v1/session`. A wrong URL or token, or a session mismatch, is rejected and nothing is saved.
+3. It saves the connection to `<EVIDENCE_PATH>/state/connection.json` (mode 600, private volume).
+4. It switches the running agent to replay mode immediately. No `.env` edit and no restart are needed.
+
+The saved connection is applied again on every restart. Complete replay credentials in `.env` still take precedence. Once replay is active, changing the connection requires the token currently in use. The token is never returned by any endpoint (`GET /connection` shows only url/session/`token_set`). Only connection settings can be changed; drift and gate criteria stay frozen in source. Code: `src/nvda/connection.py`, `src/nvda/api.py` (`/`, `/connection`, `/connect`); tests: `tests/test_connect.py`.
+
 ## Cloud deployment (Azure, kept running for at least one week)
 
 The same Compose stack runs on an Azure for Students VM (`nvda-vm`, Standard_B2s_v2, Ubuntu 24.04, Central India), using the CI-published image via `compose.deploy.yaml` (`ghcr.io/sannan47/nvda-23i-3017:latest`). All containers use `restart: unless-stopped` and Docker is enabled at boot, so the stack survives VM restarts. Data and model state live in named volumes on the VM.
