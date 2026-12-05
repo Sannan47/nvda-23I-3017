@@ -1,6 +1,6 @@
 # PLAN: NVDA Market Intelligence (roll 23I-3017)
 
-**Deadline:** 14:00 (corrected by user at 10:53) · **Started:** 10:19 · **Last update:** 10:58 · **Rubric verified:** 0/100
+**Deadline:** 14:00 (corrected by user at 10:53) · **Started:** 10:19 · **Last update:** 11:29 · **Rubric verified:** 0/100
 **Repo:** github.com/Sannan47/nvda-23I-3017 (public) · **Project root:** `C:\Study\MLOPS\exam` · **Image:** ghcr.io/sannan47/nvda-23i-3017
 
 This file is the initial plan and its evolution (statuses and the "Plan changes" log at the bottom). Decisions and rationale: DECISIONS.md.
@@ -133,7 +133,7 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 **Leave running:** nothing
 **Verification log:** —
 
-### T4: Metrics, Docker, Compose, monitoring stack, CI/CD · Status: 🔄 · Rubric: O1, N1 · Depends on: T0
+### T4: Metrics, Docker, Compose, monitoring stack, CI/CD · Status: 🔧 fix-up 1 (agent stalled on docker build at 10:36, killed 11:20; Opus finishing) · Rubric: O1, N1 · Depends on: T0
 **Owns:** `src/nvda/metrics.py`, `tests/test_metrics.py`, `Dockerfile`, `.dockerignore`, `compose.yaml`, `Makefile`, `monitoring/` (prometheus.yml, alert_rules.yml, alertmanager/, grafana/provisioning/..., grafana/dashboards/nvda.json, mlflow.Dockerfile), `.github/workflows/ci.yml`, `src/nvda/api_stub.py` (temporary, see step 3)
 **Context:** Spec "Student-hosted endpoints", metric names, "Deployment and configuration", "Required runtime configuration" and the GitHub Actions row ("Automated tests and image build on push; publish a versioned image to GHCR or Docker Hub on successful main/release build. No registry secrets in source"). GHCR image name: `ghcr.io/${{ github.repository_owner }}/nvda-23i-3017` (lowercase), published with `GITHUB_TOKEN` (`permissions: packages: write`), tags `sha-<short>`, `1.0.<run_number>`, `latest` on main. Alertmanager must send to Slack using `SLACK_WEBHOOK_URL` from `.env` WITHOUT the URL ever appearing in committed files: use `slack_api_url_file` with a file written at container start by an entrypoint (`sh -c 'printf %s "$SLACK_WEBHOOK_URL" > /tmp/slack_url && exec /bin/alertmanager --config.file=...'`). If the URL is empty the stack must still start.
 **Steps:**
@@ -181,8 +181,8 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 **Acceptance (Opus re-runs):** `python -m pytest -q tests/test_drift.py` passed; ruff clean; `python scripts/calibrate_drift.py` (PYTHONPATH=src) prints the rates and writes the evidence file.
 **Leave running:** nothing
 **Verification log:** —
-### T7: MLflow/DVC lineage runs + manifest evidence · Status: ⬜ (Wave 2)
-### T8: End-to-end replay demo vs mock + Slack alert evidence · Status: ⬜ (Wave 3)
+### T7: MLflow/DVC lineage runs + manifest evidence · Status: 🔄 (folded into T8: MLflow server runs from the compose demo + exported run list)
+### T8: End-to-end replay demo vs mock + Slack alert evidence · Status: 🔄 (Opus; compose.demo.yaml written, Slack webhook verified 11:14)
 ### T9: Kubernetes bonus · Status: ⬜ (Wave 3, only if time)
 ### T10: Docs (README, DECISIONS, submission.json, challenge.md skeleton) · Status: 🔄 · Rubric: P1, all
 **Owns:** `README.md`, `DECISIONS.md`, `submission.json`, `challenge.md` (skeleton only: heading, "exercise text: pending, issued during the lab", empty sections Diagnosis / Hypotheses / Verification / Evidence / Outcome).
@@ -199,3 +199,6 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 - 10:51 T2 accepted: default = logistic C=0.05 with 50% shrinkage toward the 60-label baseline (walk-forward Brier 0.2455 vs rolling baseline 0.2514, 300 OOS rows; HistGB worse). Deviation: MLflow 3.18 refuses the plain file store, so the default tracking URI is sqlite:///mlflow.db when MLFLOW_TRACKING_URI is unset (compose uses the mlflow server).
 - 10:53 Deadline corrected to 14:00 → code freeze 13:15, final SHA by 13:30. T9 (K8s bonus) only if Wave 3 mandatory items are verified by 12:45.
 - 10:58 T5 verified independently: full suite 121 passed; own E2E replay vs mock (5 events, malformed latest bar at evt-0002) → 4 PREDICTED + 1 ABSTAINED INVALID_DATA, all 201 receipts, 10 evidence receipts, no token in evidence; app restart after FINISHED → no resubmission, model reloaded from registry, no retraining. Note: serving model with trained_through > as_of falls back to baseline (only possible when the dev CSV extends past replay as_of, i.e. in mock demos).
+- 11:14 Slack app nvda-alerts created in workspace SannanPersonal (#general) via the browser; webhook URL only in the git-ignored .env; curl test returned ok.
+- 11:20 T4 agent stalled (a docker compose build from 10:36 hung, files unchanged for 40 min) → stopped; Opus takes over. Fixes: fresh clones have no data/nvda.csv (DVC-tracked), so added scripts/materialize_data.py (md5-verified restore from the packaged dvc-storage remote) used by the Dockerfiles and CI; dataset baked into the image at /data/nvda.csv (removed the ./data bind mount); compose.demo.yaml overlay for the mock replay demo.
+- 11:28 User: deploy must be reachable for >= 1 week → Azure for Students VM chosen (Azure CLI 2.94 installed); waiting on subscription activation, after mandatory items.
