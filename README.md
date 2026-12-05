@@ -67,7 +67,14 @@ Inside the running deployment: `docker compose exec app make test` and `docker c
 ```
 make replay-demo      # docker compose --profile mock up --build -d
 ```
-Set `DATA_MODE=replay`, `MARKET_API_URL=http://mock:9000`, `MARKET_API_TOKEN=dev-token`, `SESSION_ID=mock-01` in `.env`. The mock exposes `POST /mock/advance` (release next bar), `POST /mock/scenario` (malformed bars, drift shifts, 503/429 injection), `GET /mock/submissions`, `/mock/evidence`, `/mock/state`. <!-- VERIFY: exact mock env defaults and that the compose app reaches http://mock:9000 with these values -->
+The scripted end-to-end demo used for the committed evidence is the `compose.demo.yaml` overlay (app in replay mode against `http://mock:9000` with `dev-token` / `mock-01`, trained on history through 2017-06-30; the mock shows warm-up history through 2017-08-31 and auto-releases 30 events, with a malformed bar at event 3 and a return x3 / volume x4 shift from event 6):
+```
+docker compose -p nvdademo -f compose.yaml -f compose.demo.yaml --profile mock up -d --build
+curl localhost:8000/agent/status        # ... until state FINISHED (~5 min)
+```
+Results (`evidence/demo_run2/`): 30/30 events accepted (HTTP 201 receipts); 4 events served by the baseline fallback while the first model trained in the background; evt-0003 malformed latest bar → `VALIDATE FAILED` + `ABSTAINED INVALID_DATA`; drift at evt-0011 → `RETRAIN_REQUESTED` → `TRAIN` → `QUALITY_CHECK PASSED` → `PROMOTE nvda-v2` (serving the later events); persisting drift → `BLOCKED` (<20 new labels) with automatic re-requests; 69 central evidence receipts; MLflow runs `train-initial` and `train-drift` (`mlflow_runs.json`); Alertmanager → Slack notifications 2, failed 0 (`alertmanager_slack_metrics.txt`). `evidence/demo_run1/` is the earlier run that exposed a bug (events missed while the first model trained), fixed in commit 0d44b52. The candidate-rejection path is demonstrated by tests (`tests/test_agent.py::test_failing_gate_rejects_and_keeps_incumbent`, gate tests in `tests/test_model.py`).
+
+The mock exposes `POST /mock/advance` (release next bar), `POST /mock/scenario` (malformed bars, drift shifts, 503/429 injection), `GET /mock/submissions`, `/mock/evidence`, `/mock/state`.
 
 ## Evidence layout (`EVIDENCE_PATH`, volume `evidence`)
 
@@ -95,7 +102,7 @@ Two snapshots are recorded in `evidence/data_versions.json`:
 | v1-initial (`evidence/dvc/nvda.csv.v1.dvc`) | 982 | 2013-02-08 .. 2016-12-30 | fff034de8dd6e988811681b7c199d596 |
 | v2-full (`data/nvda.csv.dvc`) | 1259 | 2013-02-08 .. 2018-02-07 | 42b763422347afac23e5491c4f9b03a7 |
 
-The local DVC remote `localstore` is the repository directory `dvc-storage/`. Restore the current snapshot with `python -m dvc pull`. To restore v1: copy `evidence/dvc/nvda.csv.v1.dvc` over `data/nvda.csv.dvc`, run `python -m dvc checkout data/nvda.csv.dvc` (or `dvc pull`), then restore the file with git. <!-- VERIFY: v1 restore procedure was not executed by T10 -->
+The local DVC remote `localstore` is the repository directory `dvc-storage/`. Restore the current snapshot with `python -m dvc pull` (or, without the DVC CLI, `python scripts/materialize_data.py`, which copies the md5-addressed object from `dvc-storage/` and verifies the md5; the Dockerfiles and CI use this). Restore v1 with `python scripts/materialize_data.py --dvc-file evidence/dvc/nvda.csv.v1.dvc` → `evidence/dvc/nvda.csv` (982 rows through 2016-12-30, md5 fff034de…; verified).
 
 ## Model lifecycle
 
@@ -105,11 +112,11 @@ Current default model (`evidence/model_manifest.json`): `nvda-v1`, logistic regr
 
 ## Monitoring and alerts
 
-Prometheus (`monitoring/prometheus.yml`) scrapes `app:8000/metrics` every 5 s. Rules in `monitoring/alert_rules.yml`: NvdaDataValidationFailures, NvdaDriftDetected, NvdaSubmissionFailures, NvdaAgentDown, NvdaRetrainRejected. Alertmanager routes to Slack; the webhook URL comes from `SLACK_WEBHOOK_URL` in `.env`, is written to `/tmp/slack_url` by the container entrypoint and read via `api_url_file`, so it never appears in committed files. Grafana (http://localhost:3000, anonymous viewer) provisions the "NVDA Market Intelligence" dashboard. Ports: Prometheus 9090, Alertmanager 9093, Grafana 3000, MLflow 5000. <!-- VERIFY: actual Alertmanager-to-Slack delivery evidence (T8) and dashboard provisioning (T4) -->
+Prometheus (`monitoring/prometheus.yml`) scrapes `app:8000/metrics` every 5 s. Rules in `monitoring/alert_rules.yml`: NvdaDataValidationFailures, NvdaDriftDetected, NvdaSubmissionFailures, NvdaAgentDown, NvdaRetrainRejected. Alertmanager routes to Slack; the webhook URL comes from `SLACK_WEBHOOK_URL` in `.env`, is written to `/tmp/slack_url` by the container entrypoint and read via `api_url_file`, so it never appears in committed files. Grafana (http://localhost:3000, anonymous viewer) provisions the "NVDA Market Intelligence" dashboard. Ports: Prometheus 9090, Alertmanager 9093, Grafana 3000, MLflow 5000. Verified: dashboard provisioned (`/api/search?query=NVDA`), 5 rules loaded, and real Slack delivery during the demo (`evidence/demo_run2/alertmanager_slack_metrics.txt`: notifications_total 2, failed 0).
 
 ## CI/CD
 
-`.github/workflows/ci.yml`: on push, PR and `v*` tags runs `ruff check .` and `pytest -q` (job `test`); job `build` builds the image and, on `main` or `v*` tags, pushes it to GHCR with `GITHUB_TOKEN` as `ghcr.io/sannan47/nvda-23i-3017` tagged `sha-<short>`, `1.0.<run_number>`, `latest`. No registry secrets are stored in the repository. <!-- VERIFY: CI run result and published image -->
+`.github/workflows/ci.yml`: on push, PR and `v*` tags runs `ruff check .` and `pytest -q` (job `test`); job `build` builds the image and, on `main` or `v*` tags, pushes it to GHCR with `GITHUB_TOKEN` as `ghcr.io/sannan47/nvda-23i-3017` tagged `sha-<short>`, `1.0.<run_number>`, `latest`. No registry secrets are stored in the repository. The first run on `main` (commit 03671d2) passed test + build + push; the image pulls anonymously (public package).
 
 ## Limitations
 
@@ -117,4 +124,4 @@ Prometheus (`monitoring/prometheus.yml`) scrapes `app:8000/metrics` every 5 s. R
 - Drift detection uses a 20-row window: 9.1% false alarms on unshifted NVDA history and 64-96% first-window detection depending on the shift type (volume x3 96%, volatility x2.5 79%, +1%/day drift 64%). Persisting shifts are re-checked on every event.
 - Retraining needs at least 250 labeled rows and 20 new labels since the incumbent's cutoff; otherwise it is recorded as blocked and retried automatically.
 - The development dataset ends 2018-02-07; replay data availability and shifts are controlled by the instructor.
-- Deployment is local Docker Compose only (no cloud, no horizontal scaling). <!-- VERIFY: update if T9 Kubernetes bonus is delivered -->
+- The graded deployment is Docker Compose. The replay agent is a singleton (one decision per event), so it must not be scaled horizontally in replay mode.
