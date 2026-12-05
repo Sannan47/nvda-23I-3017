@@ -172,7 +172,7 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 **Leave running:** nothing
 **Verification log:** —
 
-### T6: Drift detection · Status: 🔄 · Rubric: N1, M1, T
+### T6: Drift detection · Status: ✅ · Rubric: N1, M1, T
 **Owns:** `src/nvda/drift.py`, `scripts/calibrate_drift.py`, `tests/test_drift.py`, `evidence/drift_calibration.json`
 **Context:** Spec §5 "Bias and drift" + "Mandatory response" (drift = systematic change in data distribution OR systematic prediction error on matured outcomes; malformed data is a data-quality issue, NOT drift, so `check_drift` only ever receives validated rows). The instructor may shift price returns, volatility or volume. Thresholds must be frozen in source, measurable and justified (they go into DECISIONS.md). Interface: `nvda.drift` in Interfaces.
 **Design:** `DRIFT_POLICY` frozen dict (each entry: statistic, threshold, window, min rows, rationale). Data drift computed on 1-day log returns and log volume: reference = last 250 valid rows of `reference` (the serving model's training window), current = last 20 valid rows of `current`. Statistics (any one exceeding → data drift): (1) PSI of returns using 10 reference-quantile bins (epsilon-smoothed); (2) volatility ratio std_cur/std_ref outside [1/τ, τ]; (3) volume shift |mean log-vol_cur − mean log-vol_ref| / std log-vol_ref; (4) mean-return shift t-stat |mean_cur| / (std_ref/√20). Performance drift on matured items (needs ≥ 15; window last 30): model Brier − baseline Brier (baseline_p if provided, else the baseline-rule probability from labels) above a threshold, or |mean(p) − mean(y)| above a threshold. `sufficient=False` (and `detected=False`) when there are too few rows; the reasons list says why. Return per-statistic `{value, threshold, window, exceeded}` (floats, JSON-serialisable, finite).
@@ -188,3 +188,4 @@ Status legend: ⬜ todo · 🔄 in progress · 🔧 fix-up n · ✅ verified · 
 
 ## Plan changes
 - 10:40 Initial plan committed (Wave 0). CSV is multi-ticker → filter NVDA in `load_bars_csv`. No LLM in the agent (rule-based policy with real tool calls), per spec allowance. Never abstain for drift alone (abstention = Brier 1); baseline-probability fallback when no model is loadable.
+- 11:05 T6 accepted with a documented trade-off: 20-row current window gives 9.1% false-alarm rate on unshifted NVDA history; detection 96% (volume x3), 79% (volatility x2.5), 64% (+1%/day) on the first window. Persisting shifts are re-checked every event, so detection rises over subsequent events. Chosen over looser thresholds (14% false alarms, still <90% detection). Recorded in evidence/drift_calibration.json; rationale goes to DECISIONS.md.
